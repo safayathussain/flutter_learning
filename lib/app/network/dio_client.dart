@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:dio/dio.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 import '../storage/token_storage.dart';
 
@@ -19,9 +20,10 @@ class DioClient {
     required this.tokenStorage,
     this.onSessionExpired,
   }) {
+    final baseUrl = dotenv.env['BASE_URL'] ?? 'http://127.0.0.1:8000/api/v1/';
     dio = Dio(
       BaseOptions(
-        baseUrl: 'http://192.168.0.101:8000/api/v1/',
+        baseUrl: baseUrl,
         connectTimeout: const Duration(seconds: 15),
         receiveTimeout: const Duration(seconds: 15),
         headers: {
@@ -128,10 +130,11 @@ class DioClient {
     String refreshToken,
   ) async {
     try {
+      final baseUrl = dotenv.env['BASE_URL'] ?? 'http://127.0.0.1:8000/api/v1/';
       // Separate Dio instance prevents interceptor loops.
       final refreshDio = Dio(
         BaseOptions(
-          baseUrl: 'http://192.168.0.101:8000/api/v1/',
+          baseUrl: baseUrl,
           connectTimeout: const Duration(seconds: 15),
           receiveTimeout: const Duration(seconds: 15),
           headers: {
